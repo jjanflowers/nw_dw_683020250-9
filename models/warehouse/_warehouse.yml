@@ -1,0 +1,23 @@
+# การตรวจคุณภาพข้อมูลของชั้น warehouse — รันด้วยคำสั่ง dbt test
+#   unique          = ค่าในคอลัมน์ต้องไม่ซ้ำ
+#   not_null        = ค่าในคอลัมน์ต้องไม่ว่าง
+#   accepted_values = ค่าต้องอยู่ในรายการที่กำหนด
+#   relationships   = ค่าต้องมีอยู่ในอีกตารางหนึ่ง (ตรวจ foreign key)
+# dbt จะแปลงแต่ละการทดสอบเป็น SQL ที่ค้นหา "แถวที่ผิด" ถ้าไม่พบแถวใดเลยถือว่าผ่าน (PASS)
+
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+    - name: customer_key        # surrogate key
+      data_tests: [unique, not_null]
+    - name: customer_id  
+      data_tests: [unique, not_null]       # รหัสจากระบบต้นทาง: ลูกค้า 1 ราย ต้องมีแถวเดียว        data_tests: [unique, not_null]
+
+  - name: dim_employee
+    columns:
+    - name: employee_key
+      data_tests: [unique, not_null]
+    - name: employee_id
+      data_tests: [unique, not_null]

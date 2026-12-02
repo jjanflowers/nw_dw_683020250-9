@@ -26,9 +26,11 @@ def main() -> None:
             return
 
         columns = [column[0] for column in result.description]
+        rows = result.fetchall()
         print("\t".join(columns))
-        for row in result.fetchall():
+        for row in rows:
             print("\t".join("" if value is None else str(value) for value in row))
+        print(f"({len(rows)} แถว)")
     finally:
         con.close()
 

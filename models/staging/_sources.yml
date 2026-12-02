@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+ - name: raw
+   description: ข้อมูล Northwind ที่โหลดจาก CSV
+   schema: raw
+   tables:
+   - name: suppliers
+     description: ผู้จำหน่ายสินค้า (10 แถว)
+   - name: customer
+     description: ลูกค้า (30 แถว มีแถวซ้ำ 1 แถว ลูกค้าจริง 29 ราย)
+   - name: shippers
+     description: บริษัทขนส่ง
+   - name: employees
+     description: พนักงาน
+   - name: products
+     description: สินค้า (45 แถว)
+   - name: orders
+     description: คำสั่งซื้อระบบปัจจุบัน (48 แถว)
+   - name: order_details
+     description: รายการสินค้าในแต่ละคำสั่งซื้อ (52 แถว)
+   - name: legacy_order_details
+     description: รายการสินค้าในคำสั่งซื้อระบบเก่า (2,155 แถว)
+   - name: legacy_orders
+     description: คำสั่งซื้อระบบเก่า (830 แถว)
