@@ -3,7 +3,7 @@
 
 -Create python env. with the
 name  .venv
-`python -m venv .venv`
+``python -m venv .venv``
 
 ```python
 # Run these every time for CODESPACE

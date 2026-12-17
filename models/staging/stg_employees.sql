@@ -15,6 +15,6 @@ select
     zip_postal_code,
     country_region,
     web_page,
-    notes
+    notes,
     attachments
 from {{ source('raw', 'employees') }}
